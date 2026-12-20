@@ -12,8 +12,8 @@ model User {
   email      String      @unique
   name       String?
   password   String
-  team_nowa  Team_nowa?
-  portofolio portofolio?
+  team_nowa  Team_nowa[]
+  portofolio portofolio[]
 }
 
 model Team_nowa {
@@ -22,16 +22,16 @@ model Team_nowa {
   email_team   String  @unique
   foto_team    String?
   sosial_media String
-  id_user      Int     @unique
+  id_user      Int    
   user         User    @relation(fields: [id_user], references: [id])
 }
 
 model portofolio {
   id              Int     @id @default(autoincrement())
   nama_portofolio String
-  link_portofolio String  @unique
+  link_portofolio String  
   image_deskripsi String?
   deskripsi       String
-  id_user         Int     @unique
   user            User    @relation(fields: [id_user], references: [id])
+  id_user         Int    
 }
